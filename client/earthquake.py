@@ -63,4 +63,5 @@ def filter_by_keyword(quakes, keyword):
     Returns:
         A new list containing only earthquakes whose place contains the keyword.
     """
-    pass
+    return [q for q in quakes if keyword.lower() in q["place"].lower()]
+
