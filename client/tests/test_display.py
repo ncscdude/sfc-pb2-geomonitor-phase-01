@@ -10,7 +10,7 @@ See test_usgs_client.py for examples of how to structure your tests.
 """
 
 
-from display import format_earthquake
+from display import format_earthquake, display_earthquakes
 
 QUAKE = {
     "id": "us7000m4wl",
@@ -39,3 +39,14 @@ def test_format_includes_time():
 def test_format_handles_missing_fields():
     result = format_earthquake({"id": "x"})
     assert isinstance(result, str)
+
+def test_display_empty_list_says_no_results(capsys):
+    display_earthquakes([])
+    out = capsys.readouterr().out
+    assert "No earthquakes" in out
+
+def test_display_shows_count_and_each_quake(capsys):
+    display_earthquakes([QUAKE, QUAKE])
+    out = capsys.readouterr().out
+    assert "2 earthquakes" in out
+    assert out.count("Suzu, Japan") == 2

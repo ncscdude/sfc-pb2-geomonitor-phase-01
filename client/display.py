@@ -23,4 +23,10 @@ def display_earthquakes(quakes):
     Args:
         quakes: List of parsed earthquake dicts.
     """
-    pass
+    if not quakes:
+        print("No earthquakes found.")
+        return
+
+    print(f"Found {len(quakes)} earthquakes:\n")
+    for quake in quakes:
+        print(format_earthquake(quake)) 
