@@ -1,5 +1,7 @@
 """Pure functions for parsing, filtering, and sorting earthquake data."""
 
+from datetime import datetime, timezone
+
 
 def parse_earthquake(feature):
     """Convert a raw USGS GeoJSON feature into a simplified earthquake dict.
@@ -21,8 +23,21 @@ def parse_earthquake(feature):
             - latitude (float): Latitude of the epicenter
             - url (str): Link to the USGS event page
     """
-    pass
+    props = feature["properties"]
+    coords = feature["geometry"]["coordinates"]
+    seconds = props["time"] / 1000
 
+    when = datetime.fromtimestamp(seconds, tz=timezone.utc)
+
+    return {
+        "id": feature["id"],
+        "magnitude": props["mag"],
+        "place": props["place"],
+        "time": when.strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "longitude": coords[0],
+        "latitude": coords[1],
+        "url": props["url"],
+    }
 
 def filter_by_magnitude(quakes, min_mag):
     """Filter earthquakes by minimum magnitude.
