@@ -49,7 +49,7 @@ def filter_by_magnitude(quakes, min_mag):
     Returns:
         A new list containing only earthquakes with magnitude >= min_mag.
     """
-    pass
+    return [q for q in quakes if q["magnitude"] >= min_mag]
 
 
 def filter_by_keyword(quakes, keyword):
