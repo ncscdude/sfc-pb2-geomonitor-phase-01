@@ -2,6 +2,8 @@
 
 import requests
 from usgs_client import fetch_earthquakes
+from earthquake import parse_earthquake, filter_by_magnitude
+from display import display_earthquakes
 
 
 def run():
@@ -24,27 +26,9 @@ def run():
 
     print(f"\nFetched {len(raw_features)} earthquake records from USGS.\n")
 
-    # TODO: Parse each raw feature into a simplified earthquake dict
-    #       using parse_earthquake() from earthquake.py
-
-    # TODO: Apply filters (by magnitude, by keyword)
-    #       using filter functions from earthquake.py
-
-    # TODO: Display the results using functions from display.py
-
-    # TODO: Handle errors gracefully if the USGS API is unavailable
-    #       (currently the app will crash on network failures)
-
-    # For now, show a sample of the raw data so you can see what you're working with
-    if raw_features:
-        sample = raw_features[0]
-        print("Sample raw feature (you'll transform these into something readable):")
-        print(f"  ID:        {sample.get('id', 'N/A')}")
-        print(f"  Magnitude: {sample['properties'].get('mag', 'N/A')}")
-        print(f"  Place:     {sample['properties'].get('place', 'N/A')}")
-        print(f"  Time (ms): {sample['properties'].get('time', 'N/A')}")
-        print()
-        print("Run 'pytest' to see which tests are waiting for you!")
+    quakes = [parse_earthquake(f) for f in raw_features]
+    quakes = filter_by_magnitude(quakes, 2.5)
+    display_earthquakes(quakes)
 
 
 if __name__ == "__main__":
